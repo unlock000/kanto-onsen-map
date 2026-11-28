@@ -612,7 +612,6 @@
           +'<dt>駐車場</dt><dd>'+esc(f.parking)+(f.parkingDetail?" — "+esc(f.parkingDetail):"")+'</dd>'
           +(f.rating!=null?'<dt>Google評価</dt><dd>'+f.rating+(f.ratingCount?"（口コミ "+f.ratingCount.toLocaleString()+"件）":"")+'</dd>':"")
           +(f.ikitai!=null?'<dt>イキタイ数</dt><dd>'+f.ikitai.toLocaleString()+'（サウナイキタイ）</dd>':"")
-          +(f.userScore!=null?'<dt>本人の評価</dt><dd>'+f.userScore+'点（湯けむり手帖の記録）</dd>':"")
           +(f.url?'<dt>公式・出典</dt><dd><a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.url)+'</a></dd>':"")
           +'</dl>'
           +'<details class="srcmemo"><summary>出典メモ（タップで開く）</summary><div class="srcbody">'+esc(f.source||"—")+'</div></details>';
