@@ -516,8 +516,14 @@
       // the fee amount as the headline. Type / onsen / visited /
       // parking chips, score, temperatures and points live on the
       // detail screen only.
+      // Distance is the one exception: it appears on the card only
+      // while a location fix is held in memory (myLoc). Before the
+      // user taps 現在地を取得 — and again after a reload, since the
+      // fix is never saved — distText() returns null and no distance
+      // line is rendered at all.
       // The whole card is a button and opens the detail view.
       function cardHTML(f){
+        const dt=distText(f);
         return '<button class="card" data-id="'+f.id+'" type="button">'
           +'<span class="ph">'
           +(f.photoUrl?'<img src="'+esc(f.photoUrl)+'" alt="'+esc(f.name)+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;nophoto&quot;>♨</span>\'">':'<span class="nophoto">♨</span>')
@@ -528,6 +534,7 @@
           +'<span class="inforow">'+locBadgeHTML(f)
           +'<span class="chev" aria-hidden="true">›</span></span>'
           +cardFeeHTML(f)
+          +(dt?'<span class="dist">📍 '+esc(dt)+'</span>':"")
           +'</span></button>';
       }
 
