@@ -11,7 +11,7 @@
     <style>
       :root{
         --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1; --ink:#1c2a27; --ink2:#4c5d58;
-        --line:#d8e0dc; --accent:#0e7a6d; --accent-ink:#ffffff; --gold:#b07d1e; --gold-bg:#fdf3dd;
+        --line:#d8e0dc; --accent:#0e7a6d; --accent-strong:#0a5a50; --accent-ink:#ffffff; --gold:#b07d1e; --gold-bg:#fdf3dd;
         --chip:#e6efec; --danger:#b3402e; --visited:#6d4fc2; --shadow:0 1px 3px rgba(20,40,35,.10);
         --pin:#0e7a6d; --cardbg:#fdfaf1; --pill:#ece1c6; --pill-ink:#4c3f24;
         --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;
@@ -116,16 +116,28 @@
       .gbadge.men{background:#2563eb}
       .gbadge.women{background:#dc2626}
       .gbadge.inline{position:static;vertical-align:-7px}
-      /* Rank badge overlaid on the photo's bottom-left corner: a slim
-         translucent dark pill in the same family as the photo seals,
-         rank number large, total small. Top 3 get a gold number. */
-      .rankbadge{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:baseline;gap:2px;
-        background:rgba(20,27,38,.72);color:#fff;border-radius:999px;padding:5px 10px 6px;
-        box-shadow:0 0 0 1px rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.35);
-        font-size:11px;font-weight:600;line-height:1;letter-spacing:.02em;white-space:nowrap}
-      .rankbadge .rn{font-size:16px;font-weight:900;line-height:1}
-      .rankbadge .rt{opacity:.75;font-size:10.5px;font-weight:500}
-      .rankbadge.top .rn{color:#f5c65c}
+      /* Rank badge: the camp map's overall-rank badge, unchanged —
+         a green-gradient pill in Kaisei Decol (the camp map's
+         font-display) with a trophy icon and 「総合 N位 / 全件」,
+         the total part in the body face. On cards it overlays the
+         photo's top-left (camp map: left-3 top-3); when a gender
+         badge already sits there it shifts right to clear it.
+         The detail screen uses the larger .lg size inline. */
+      .rankbadge{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;
+        background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:#fff8e2;
+        border:1px solid rgba(10,70,60,.55);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(20,50,40,.25);
+        font-family:var(--font-display);font-weight:800;white-space:nowrap;line-height:1;
+        padding:4px 10px;font-size:12px}
+      .rankbadge svg{width:14px;height:14px;flex:none}
+      .rankbadge .rt{font-family:var(--font-body);font-weight:700;opacity:.8;margin-left:4px}
+      .rankbadge.lg{padding:6px 14px;font-size:14px}
+      .rankbadge.lg svg{width:16px;height:16px}
+      .card .ph .rankbadge{position:absolute;left:12px;top:12px;z-index:3}
+      .card .ph .rankbadge.withg{left:46px}
+      @media (prefers-color-scheme: dark){
+        .rankbadge{color:#0b1512;background:linear-gradient(180deg,#a9e2d5,var(--accent));border-color:rgba(180,240,220,.4)}
+      }
       /* Card fee: the amount is the card's headline number. */
       .cardfee{display:block;font-size:15px;color:var(--ink2);line-height:1.4}
       .cardfee .amt{font-size:25px;font-weight:900;color:var(--ink);letter-spacing:.01em}
@@ -370,12 +382,17 @@
         if(f.womenOnly===true) return '<span class="gbadge women" role="img" aria-label="女性のみの施設" title="女性のみの施設">女</span>';
         return "";
       }
-      // Rank badge overlaid on the photo (see .rankbadge in the
-      // stylesheet): compact "N位 / 全件" — the detail screen keeps
-      // the full wording (総合 X位 / 全件).
-      function rankChipHTML(f){
+      // Rank badge overlaid on the photo's top-left (see .rankbadge
+      // in the stylesheet): the camp map's badge — trophy icon plus
+      // 「総合 N位 / 全件」 in Kaisei Decol. withG shifts it right
+      // when a gender badge already occupies the corner.
+      const TROPHY_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v4a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 17.92V20h4v2H7v-2h4v-2.08A6 6 0 0 1 7.42 14H7a5 5 0 0 1-5-5V5h3V3zm14 4v2a3 3 0 0 0 3-3V7h-3zM5 7H2v-.01A3 3 0 0 0 5 9V7z" opacity=".95"/></svg>';
+      function rankBadgeInner(f){
+        return TROPHY_SVG+'<span>総合 '+f.rank+'位<span class="rt">/ '+RANKED.toLocaleString()+'件</span></span>';
+      }
+      function rankChipHTML(f,withG){
         if(f.rank==null) return '';
-        return '<span class="rankbadge'+(f.rank<=3?" top":"")+'" role="img" aria-label="総合 '+f.rank+'位（全'+RANKED+'件）"><span class="rn">'+f.rank+'</span>位<span class="rt">/ '+RANKED.toLocaleString()+'</span></span>';
+        return '<span class="rankbadge'+(withG?" withg":"")+'" role="img" aria-label="総合 '+f.rank+'位（全'+RANKED+'件）">'+rankBadgeInner(f)+'</span>';
       }
       // "Sauna available" is claimed only on data evidence: a recorded
       // sauna temperature, loyly / self-loyly, or the サウナ専門 type —
@@ -493,7 +510,7 @@
         return '<button class="card" data-id="'+f.id+'" type="button">'
           +'<span class="ph">'
           +(f.photoUrl?'<img src="'+esc(f.photoUrl)+'" alt="'+esc(f.name)+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;nophoto&quot;>♨</span>\'">':'<span class="nophoto">♨</span>')
-          +genderBadgeHTML(f)+sealsHTML(f)+rankChipHTML(f)
+          +genderBadgeHTML(f)+sealsHTML(f)+rankChipHTML(f,f.menOnly===true||f.womenOnly===true)
           +'</span>'
           +'<span class="bd">'
           +'<h3 class="fname">'+fnameHTML(f.name)+'</h3>'
@@ -537,7 +554,7 @@
           +'<div class="meta"><span class="typechip">'+esc(f.type)+'</span>'
           +(f.onsen===true?'<span class="typechip">天然温泉</span>':"")
           +(f.visited?'<span class="vchip">訪問済み</span>':"")
-          +(f.rank!=null?'<span class="typechip">総合 '+f.rank+'位 / '+RANKED+'件</span>':'')
+          +(f.rank!=null?'<span class="rankbadge lg">'+rankBadgeInner(f)+'</span>':'')
           +(f.score!=null?'<span class="typechip">総合スコア '+f.score+'点</span>':'<span class="typechip">総合スコア 未評価</span>')
           +'</div>'
           +feeBlockHTML(f)
