@@ -257,6 +257,10 @@
             </select>
             <select id="fSort" aria-label="並び替え">
               <option value="score">スコア順</option>
+              <option value="starSauna">★サウナの充実度順</option>
+              <option value="starBath">★お風呂・温泉の充実度順</option>
+              <option value="starComfort">★施設の快適さ・広さ順</option>
+              <option value="starCost">★コスパ順</option>
               <option value="near">近い順（現在地から）</option>
               <option value="fee">料金が安い順</option>
               <option value="name">名前順</option>
@@ -460,6 +464,13 @@
         else if(sort==="fee") list.sort((a,b)=>((a.feeMin==null?1e9:a.feeMin)-(b.feeMin==null?1e9:b.feeMin))||rk(a)-rk(b));
         else if(sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"ja"));
         else if(sort==="near") list.sort((a,b)=>{const da=distOf(a),db=distOf(b);if(da==null&&db==null)return rk(a)-rk(b);if(da==null)return 1;if(db==null)return -1;return da-db;});
+        else if(sort.indexOf("star")===0){
+          const key={starSauna:"sauna",starBath:"bath",starComfort:"comfort",starCost:"cost"}[sort];
+          list.sort((a,b)=>{const va=a.stars?a.stars[key]:null,vb=b.stars?b.stars[key]:null;
+            if(va==null&&vb==null)return rk(a)-rk(b);
+            if(va==null)return 1; if(vb==null)return -1;
+            return (vb-va)||(rk(a)-rk(b));});
+        }
         return list;
       }
 
