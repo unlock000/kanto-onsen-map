@@ -92,7 +92,7 @@
          white pictogram inside. The seal row rides in the photo's
          top-right cluster (.phright), under the gender badge; the
          rank / genre stack (.phstack) sits at the top-left. */
-      .seals{display:flex;gap:6px}
+      .seals{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
       .seal{width:40px;height:40px;border-radius:50%;background:rgba(20,27,38,0.55);
         box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.35);
         display:flex;align-items:center;justify-content:center;flex:none}
@@ -155,7 +155,7 @@
       /* Top-right photo overlay cluster: the gender-only badge on
          top, the seal row under it, right-aligned so nothing spills
          past the photo's right edge. */
-      .phright{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3}
+      .phright{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3;max-width:calc(100% - 172px)}
       .phright .gbadge{position:static}
       /* Genre badge: the facility type as a colour-coded pill so the
          genre reads at a glance. Colours follow the types list order:
