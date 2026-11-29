@@ -89,10 +89,10 @@
       .popbadges{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 2px}
       /* Photo seals (Loyly / parking), same style as Yukemuri Techo:
          a translucent dark circle with a thin white ring and shadow,
-         white pictogram inside. The seal row sits at the photo's
-         bottom-right; the rank / genre / gender stack (.phstack)
-         sits at the top-right, so every overlay is on the right. */
-      .seals{position:absolute;bottom:8px;right:8px;display:flex;gap:6px;z-index:3}
+         white pictogram inside. The seal row rides in the photo's
+         top-right cluster (.phright), under the gender badge; the
+         rank / genre stack (.phstack) sits at the top-left. */
+      .seals{display:flex;gap:6px}
       .seal{width:40px;height:40px;border-radius:50%;background:rgba(20,27,38,0.55);
         box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.35);
         display:flex;align-items:center;justify-content:center;flex:none}
@@ -122,8 +122,8 @@
       .seal.sm.mark svg{width:11px;height:11px}
       .seal.sm .cap{font-size:6px;margin-top:0;letter-spacing:.05em}
       /* Gender-only badges: blue circle = men only, red = women only.
-         Small; on photos they ride in the right-side stack (.phstack),
-         which resets them to static positioning. */
+         Small; on photos they ride at the top of the right-side
+         cluster (.phright), which resets them to static positioning. */
       .gbadge{position:absolute;top:8px;left:8px;z-index:3;width:26px;height:26px;border-radius:50%;
         color:#fff;font-size:13px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;
         box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 2px 5px rgba(0,0,0,.35)}
@@ -134,7 +134,7 @@
          a green-gradient pill in Kaisei Decol (the camp map's
          font-display) with a trophy icon and 「総合 N位 / 全件」,
          the total part in the body face. On cards it overlays the
-         photo inside the right-side stack (.phstack), on top of the
+         photo inside the left-side stack (.phstack), on top of the
          genre badge. The detail screen uses the larger .lg size
          inline. */
       .rankbadge{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;
@@ -147,11 +147,16 @@
       .rankbadge .rt{font-family:var(--font-body);font-weight:700;opacity:.8;margin-left:4px}
       .rankbadge.lg{padding:6px 14px;font-size:14px}
       .rankbadge.lg svg{width:16px;height:16px}
-      /* Right-side photo overlay stack: rank badge on top, the genre
-         badge under it, then the gender-only badge — everything
-         anchored to the photo's right edge, nothing on the left. */
-      .phstack{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3}
-      .phstack .gbadge{position:static}
+      /* Left-side photo overlay stack: rank badge on top, the genre
+         badge under it — anchored to the photo's top-left (the
+         original placement). The smaller marks (gender badge and
+         seals) live in the top-right cluster (.phright). */
+      .phstack{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:3}
+      /* Top-right photo overlay cluster: the gender-only badge on
+         top, the seal row under it, right-aligned so nothing spills
+         past the photo's right edge. */
+      .phright{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3}
+      .phright .gbadge{position:static}
       /* Genre badge: the facility type as a colour-coded pill so the
          genre reads at a glance. Colours follow the types list order:
          銭湯 blue / スーパー銭湯 amber / 温泉 terracotta /
@@ -255,10 +260,10 @@
         ・コスパ：料金目安の最低価格帯から算出（600円以下で★5、価格帯が上がるごとに−0.5）。料金が取れていない施設は未評価。</p>
         <p><b>駐車場</b>は公式サイト・施設情報ページで確認できた施設のみ「あり／なし」を表示し、確認できていない施設は「未確認」と明記しています。料金・温度・評価も出典で裏取りできたものだけを載せています。</p>
         <p><b>おすすめサウナ検索の考え方</b>：選んだ都県・種別・駐車場・天然温泉・予算に加え、サウナの温度帯・外気浴・貸切・個室サウナの希望も条件として絞り込み、重視する観点の★と、サウナのこだわり（ロウリュ・水風呂温度）や温度帯に一致した項目を加点し、総合スコアと合わせて上位5件を「合っている理由」付きで提示します。条件に合う施設が少ない場合は、予算→貸切・個室サウナ→外気浴→天然温泉の順に条件を一部緩めて表示します（駐車場の条件は緩めません）。</p>
-        <p><span class="seal sm legendseal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.2c-1.1 1.7 1.1 2.3 0 4M12.2 2.5c-1.1 1.7 1.1 2.3 0 4M16.2 3.2c-1.1 1.7 1.1 2.3 0 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="7.4" cy="17.8" rx="3.1" ry="2" fill="#ffffff" opacity="0.85"/><ellipse cx="12.4" cy="18.9" rx="3.6" ry="2.2" fill="#ffffff"/><ellipse cx="17.2" cy="17.8" rx="2.9" ry="1.9" fill="#ffffff" opacity="0.85"/><ellipse cx="12.3" cy="15.7" rx="2.7" ry="1.8" fill="#ffffff" opacity="0.95"/></svg></span>写真の右下にこのマークがある施設はロウリュあり</p>
-        <p><span class="seal sm legendseal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>写真の右下に車のマークがある施設は駐車場あり</p>
-        <p><span class="seal sm legendseal mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.3"/><path d="M11.1 12.9L19.2 4.8"/><path d="M15.6 8.4l3 3"/><path d="M13.2 10.8l2.4 2.4"/></g></svg><span class="cap">貸</span></span>写真の右下に「貸」のマークがある施設は貸切・個室サウナ（プライベートサウナ）あり</p>
-        <p><span class="seal sm legendseal mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"><path d="M2.6 9.4h6.6a2.35 2.35 0 1 0-2.25-3.05"/><path d="M2 14.8h5.2a2.3 2.3 0 1 1-2.2 2.95"/></g><path fill="#ffffff" d="M21 8.6c-4.4-1-8.3.6-9.9 4.1-.9 2-.8 4.3-.8 4.3s2.3.5 4.6-.5c3.4-1.5 5.9-4.4 6.1-7.9z"/><path d="M10.6 16.7c1.3-2.7 3.6-5 6.6-6.6" fill="none" stroke="rgba(20,27,38,.5)" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cap">外</span></span>写真の右下に「外」のマークがある施設は外気浴あり</p>
+        <p><span class="seal sm legendseal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.2c-1.1 1.7 1.1 2.3 0 4M12.2 2.5c-1.1 1.7 1.1 2.3 0 4M16.2 3.2c-1.1 1.7 1.1 2.3 0 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="7.4" cy="17.8" rx="3.1" ry="2" fill="#ffffff" opacity="0.85"/><ellipse cx="12.4" cy="18.9" rx="3.6" ry="2.2" fill="#ffffff"/><ellipse cx="17.2" cy="17.8" rx="2.9" ry="1.9" fill="#ffffff" opacity="0.85"/><ellipse cx="12.3" cy="15.7" rx="2.7" ry="1.8" fill="#ffffff" opacity="0.95"/></svg></span>写真の右上にこのマークがある施設はロウリュあり</p>
+        <p><span class="seal sm legendseal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>写真の右上に車のマークがある施設は駐車場あり</p>
+        <p><span class="seal sm legendseal mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.3"/><path d="M11.1 12.9L19.2 4.8"/><path d="M15.6 8.4l3 3"/><path d="M13.2 10.8l2.4 2.4"/></g></svg><span class="cap">貸</span></span>写真の右上に「貸」のマークがある施設は貸切・個室サウナ（プライベートサウナ）あり</p>
+        <p><span class="seal sm legendseal mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"><path d="M2.6 9.4h6.6a2.35 2.35 0 1 0-2.25-3.05"/><path d="M2 14.8h5.2a2.3 2.3 0 1 1-2.2 2.95"/></g><path fill="#ffffff" d="M21 8.6c-4.4-1-8.3.6-9.9 4.1-.9 2-.8 4.3-.8 4.3s2.3.5 4.6-.5c3.4-1.5 5.9-4.4 6.1-7.9z"/><path d="M10.6 16.7c1.3-2.7 3.6-5 6.6-6.6" fill="none" stroke="rgba(20,27,38,.5)" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cap">外</span></span>写真の右上に「外」のマークがある施設は外気浴あり</p>
         <p><span class="gbadge men inline">男</span> 青丸＝男性のみ入れる施設／<span class="gbadge women inline">女</span> 赤丸＝女性のみの施設</p>
         <p><b>現在地</b>はこのページの中だけで距離計算に使い、保存も送信もしません。</p>
       </div>
@@ -304,14 +309,14 @@
         </div>
         <div class="marklegend" aria-label="マークの意味">
           <span class="ml-title">マークの意味</span>
-          <span class="ml-item"><span class="rankbadge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v4a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 17.92V20h4v2H7v-2h4v-2.08A6 6 0 0 1 7.42 14H7a5 5 0 0 1-5-5V5h3V3zm14 4v2a3 3 0 0 0 3-3V7h-3zM5 7H2v-.01A3 3 0 0 0 5 9V7z" opacity=".95"/></svg><span>総合 ○位</span></span>総合スコアの順位（サウナありの施設のみ）</span>
-          <span class="ml-item ml-genres"><span class="genrebadge g0">銭湯</span><span class="genrebadge g1">スーパー銭湯</span><span class="genrebadge g2">温泉</span><span class="genrebadge g3">温浴複合</span><span class="genrebadge g4">サウナ専門</span>ジャンル（種別）</span>
-          <span class="ml-item"><span class="seal sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>駐車場あり</span>
-          <span class="ml-item"><span class="seal sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.2c-1.1 1.7 1.1 2.3 0 4M12.2 2.5c-1.1 1.7 1.1 2.3 0 4M16.2 3.2c-1.1 1.7 1.1 2.3 0 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="7.4" cy="17.8" rx="3.1" ry="2" fill="#ffffff" opacity="0.85"/><ellipse cx="12.4" cy="18.9" rx="3.6" ry="2.2" fill="#ffffff"/><ellipse cx="17.2" cy="17.8" rx="2.9" ry="1.9" fill="#ffffff" opacity="0.85"/><ellipse cx="12.3" cy="15.7" rx="2.7" ry="1.8" fill="#ffffff" opacity="0.95"/></svg></span>ロウリュあり</span>
-          <span class="ml-item"><span class="seal sm mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.3"/><path d="M11.1 12.9L19.2 4.8"/><path d="M15.6 8.4l3 3"/><path d="M13.2 10.8l2.4 2.4"/></g></svg><span class="cap">貸</span></span>貸切・個室サウナあり</span>
-          <span class="ml-item"><span class="seal sm mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"><path d="M2.6 9.4h6.6a2.35 2.35 0 1 0-2.25-3.05"/><path d="M2 14.8h5.2a2.3 2.3 0 1 1-2.2 2.95"/></g><path fill="#ffffff" d="M21 8.6c-4.4-1-8.3.6-9.9 4.1-.9 2-.8 4.3-.8 4.3s2.3.5 4.6-.5c3.4-1.5 5.9-4.4 6.1-7.9z"/><path d="M10.6 16.7c1.3-2.7 3.6-5 6.6-6.6" fill="none" stroke="rgba(20,27,38,.5)" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cap">外</span></span>外気浴あり</span>
-          <span class="ml-item"><span class="gbadge men inline">男</span>男性のみ入れる施設</span>
-          <span class="ml-item"><span class="gbadge women inline">女</span>女性のみの施設</span>
+          <span class="ml-item"><span class="rankbadge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14v2h3v4a5 5 0 0 1-5 5h-.42A6 6 0 0 1 13 17.92V20h4v2H7v-2h4v-2.08A6 6 0 0 1 7.42 14H7a5 5 0 0 1-5-5V5h3V3zm14 4v2a3 3 0 0 0 3-3V7h-3zM5 7H2v-.01A3 3 0 0 0 5 9V7z" opacity=".95"/></svg><span>総合 ○位</span></span>総合スコアの順位（写真の左上／サウナありの施設のみ）</span>
+          <span class="ml-item ml-genres"><span class="genrebadge g0">銭湯</span><span class="genrebadge g1">スーパー銭湯</span><span class="genrebadge g2">温泉</span><span class="genrebadge g3">温浴複合</span><span class="genrebadge g4">サウナ専門</span>ジャンル（種別）（写真の左上）</span>
+          <span class="ml-item"><span class="seal sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>駐車場あり（写真の右上）</span>
+          <span class="ml-item"><span class="seal sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.2c-1.1 1.7 1.1 2.3 0 4M12.2 2.5c-1.1 1.7 1.1 2.3 0 4M16.2 3.2c-1.1 1.7 1.1 2.3 0 4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="7.4" cy="17.8" rx="3.1" ry="2" fill="#ffffff" opacity="0.85"/><ellipse cx="12.4" cy="18.9" rx="3.6" ry="2.2" fill="#ffffff"/><ellipse cx="17.2" cy="17.8" rx="2.9" ry="1.9" fill="#ffffff" opacity="0.85"/><ellipse cx="12.3" cy="15.7" rx="2.7" ry="1.8" fill="#ffffff" opacity="0.95"/></svg></span>ロウリュあり（写真の右上）</span>
+          <span class="ml-item"><span class="seal sm mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.3"/><path d="M11.1 12.9L19.2 4.8"/><path d="M15.6 8.4l3 3"/><path d="M13.2 10.8l2.4 2.4"/></g></svg><span class="cap">貸</span></span>貸切・個室サウナあり（写真の右上）</span>
+          <span class="ml-item"><span class="seal sm mark"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"><path d="M2.6 9.4h6.6a2.35 2.35 0 1 0-2.25-3.05"/><path d="M2 14.8h5.2a2.3 2.3 0 1 1-2.2 2.95"/></g><path fill="#ffffff" d="M21 8.6c-4.4-1-8.3.6-9.9 4.1-.9 2-.8 4.3-.8 4.3s2.3.5 4.6-.5c3.4-1.5 5.9-4.4 6.1-7.9z"/><path d="M10.6 16.7c1.3-2.7 3.6-5 6.6-6.6" fill="none" stroke="rgba(20,27,38,.5)" stroke-width="1.1" stroke-linecap="round"/></svg><span class="cap">外</span></span>外気浴あり（写真の右上）</span>
+          <span class="ml-item"><span class="gbadge men inline">男</span>男性のみ入れる施設（写真の右上）</span>
+          <span class="ml-item"><span class="gbadge women inline">女</span>女性のみの施設（写真の右上）</span>
         </div>
         <p class="hit" id="hitCount"></p>
       </section>
@@ -418,13 +423,14 @@
         return s?'<span class="seals">'+s+'</span>':"";
       }
       // Gender-only badge: blue circle for men-only facilities, red
-      // for women-only. Rides in the photo's right-side stack.
+      // for women-only. Rides at the top of the photo's right-side
+      // cluster (.phright).
       function genderBadgeHTML(f){
         if(f.menOnly===true) return '<span class="gbadge men" role="img" aria-label="男性のみ入れる施設" title="男性のみ入れる施設">男</span>';
         if(f.womenOnly===true) return '<span class="gbadge women" role="img" aria-label="女性のみの施設" title="女性のみの施設">女</span>';
         return "";
       }
-      // Rank badge overlaid on the photo inside the right-side
+      // Rank badge overlaid on the photo inside the left-side
       // stack (see .rankbadge in the stylesheet): the camp map's
       // badge — trophy icon plus 「総合 N位 / 全件」 in Kaisei Decol.
       // Shown only for facilities with a confirmed sauna (hasSauna):
@@ -444,18 +450,19 @@
         const i=types.indexOf(f.type);
         return '<span class="genrebadge g'+(i<0?0:i)+'" role="img" aria-label="ジャンル：'+esc(f.type)+'">'+esc(f.type)+'</span>';
       }
-      // Right-side overlay stack for a photo: rank badge on top
-      // (cards only, and only when rankChipHTML shows one), the
-      // genre badge under it, then the gender-only badge. The
-      // detail photo passes withRank=false — its rank stays in the
-      // meta row as the large badge — but keeps the genre and
-      // gender badges in the stack.
+      // Photo overlays, split by side: the left stack holds the
+      // rank badge (cards only, and only when rankChipHTML shows
+      // one) with the genre badge under it; the right cluster holds
+      // the gender-only badge on top and the seal row under it.
+      // The detail photo passes withRank=false — its rank stays in
+      // the meta row as the large badge — with the same layout.
       function photoStackHTML(f,withRank){
+        const r=genderBadgeHTML(f)+sealsHTML(f);
         return '<span class="phstack">'
           +(withRank?rankChipHTML(f):"")
           +genreBadgeHTML(f)
-          +genderBadgeHTML(f)
-          +'</span>';
+          +'</span>'
+          +(r?'<span class="phright">'+r+'</span>':"");
       }
       // "Sauna available" is claimed only on data evidence: a recorded
       // sauna temperature, loyly / self-loyly, or the サウナ専門 type —
@@ -587,7 +594,7 @@
         return '<button class="card" data-id="'+f.id+'" type="button">'
           +'<span class="ph">'
           +(f.photoUrl?'<img src="'+esc(f.photoUrl)+'" alt="'+esc(f.name)+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;nophoto&quot;>♨</span>\'">':'<span class="nophoto">♨</span>')
-          +photoStackHTML(f,true)+sealsHTML(f)
+          +photoStackHTML(f,true)
           +'</span>'
           +'<span class="bd">'
           +'<h3 class="fname">'+fnameHTML(f.name)+'</h3>'
@@ -626,7 +633,7 @@
           '<div class="dhead">'
           +'<div class="dph">'
           +(f.photoUrl?'<img src="'+esc(f.photoUrl)+'" alt="'+esc(f.name)+'" onerror="this.outerHTML=\'<div class=&quot;nophoto&quot;>♨</div>\'">':'<div class="nophoto">♨</div>')
-          +photoStackHTML(f,false)+sealsHTML(f)
+          +photoStackHTML(f,false)
           +'</div>'
           +'<div class="dinfo"><h2>'+esc(f.name)+'</h2>'
           +'<div class="meta"><span class="typechip">'+esc(f.type)+'</span>'
